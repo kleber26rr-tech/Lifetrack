@@ -1,17 +1,37 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827"><link rel="manifest" href="manifest.webmanifest"><title>LifeTrack</title>
 <style>
-:root{font-family:system-ui,sans-serif;color:#172033;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}header{background:#111827;color:white;padding:20px}header h1{margin:0}header p{margin:3px 0;color:#cbd5e1;font-size:13px}main{max-width:800px;margin:auto;padding:14px}nav{display:flex;gap:6px;overflow:auto;margin-bottom:14px}button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:9px 12px;background:#e2e8f0;color:#172033;font-weight:650}button.active,.primary{background:#2563eb;color:white}.card{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:10px 0}.muted{font-size:12px;color:#64748b}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#f1f5f9;padding:12px;border-radius:10px}.stat strong{display:block;font-size:24px}h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;margin:0 0 8px}.item{display:flex;align-items:center;gap:10px;border-top:1px solid #edf0f5;padding:9px 0}.item:first-child{border-top:0}.info{flex:1}.info b{font-size:14px}.info small{display:block;color:#64748b;font-size:11px}.check{width:35px;height:35px;padding:0;background:#f1f5f9;border:1px solid #cbd5e1}.done{background:#dcfce7;color:#15803d;border-color:#86efac}.missed{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}.hidden{display:none!important}label{display:block;font-size:12px;color:#475569;margin:8px 0}input,select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;font:inherit}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bar{height:7px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin-top:7px}.fill{height:100%;background:#16a34a}.pill{font-size:10px;background:#eef2ff;color:#3730a3;border-radius:20px;padding:4px 7px}.notice{background:#eff6ff;color:#1e40af;padding:11px;border-radius:10px;font-size:12px}@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+:root{font-family:system-ui,sans-serif;color:#172033;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}header{background:#111827;color:white;padding:20px}header h1{margin:0}header p{margin:3px 0;color:#cbd5e1;font-size:13px}main{max-width:800px;margin:auto;padding:14px}nav{display:flex;gap:6px;overflow:auto;margin-bottom:14px}button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:9px 12px;background:#e2e8f0;color:#172033;font-weight:650}button.active,.primary{background:#2563eb;color:white}.card{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:10px 0}.muted{font-size:12px;color:#64748b}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#f1f5f9;padding:12px;border-radius:10px}.stat strong{display:block;font-size:24px}h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;margin:0 0 8px}.item{display:flex;align-items:center;gap:10px;border-top:1px solid #edf0f5;padding:9px 0}.item:first-child{border-top:0}.info{flex:1}.info b{font-size:14px}.info small{display:block;color:#64748b;font-size:11px}.check{width:35px;height:35px;padding:0;background:#f1f5f9;border:1px solid #cbd5e1}.done{background:#dcfce7;color:#15803d;border-color:#86efac}.missed{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}.hidden{display:none!important}label{display:block;font-size:12px;color:#475569;margin:8px 0}input,select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;font:inherit}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bar{height:7px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin-top:7px}.fill{height:100%;background:#16a34a}.pill{font-size:10px;background:#eef2ff;color:#3730a3;border-radius:20px;padding:4px 7px}.day-picks{display:flex;flex-wrap:wrap;gap:6px}.day-picks label{display:flex;align-items:center;gap:4px;margin:3px 0;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px}.day-picks input,.notify-choice input{width:auto;margin:0}.notify-choice{display:flex;align-items:center;gap:8px}.notice{background:#eff6ff;color:#1e40af;padding:11px;border-radius:10px;font-size:12px}@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 <header><h1>LifeTrack<span style="color:#60a5fa">.</span></h1><p>Tu planificación personal y progreso de aprendizaje</p></header>
 <main>
 <nav><button class="active" data-tab="home">Inicio</button><button data-tab="week">Cronograma</button><button data-tab="goals">Objetivos</button><button data-tab="stats">Métricas</button></nav>
-<section id="home"><div class="row"><div><h2>Resumen semanal</h2><div class="muted" id="weekLabel"></div></div><span class="pill">MVP 1.1</span></div><div class="stats"><div class="stat"><span class="muted">Cumplimiento</span><strong id="rate">0%</strong><span class="muted">Tareas vencidas</span></div><div class="stat"><span class="muted">Completadas</span><strong id="done">0</strong><span class="muted" id="total">0 vencidas</span></div><div class="stat"><span class="muted">Horas registradas</span><strong id="hours">0</strong><span class="muted">Aprendizaje</span></div><div class="stat"><span class="muted">Inglés</span><strong id="english">0/5</strong><span class="muted">Sesiones semanales</span></div></div><div class="card"><h3>Actividades de hoy</h3><div id="today"></div></div><div class="card"><h3>Horario fijo</h3><p class="muted">Trabajo: lunes a viernes, 08:30–17:30. Instituto: 18:30–20:40/21:00. Fines de semana flexibles.</p><div class="notice">El tiempo de estudio se puede ajustar según tus traslados y descanso.</div></div></section>
+<section id="home"><div class="row"><div><h2>Resumen semanal</h2><div class="muted" id="weekLabel"></div></div><span class="pill">MVP 1.3</span></div><div class="stats"><div class="stat"><span class="muted">Cumplimiento</span><strong id="rate">0%</strong><span class="muted">Tareas vencidas</span></div><div class="stat"><span class="muted">Completadas</span><strong id="done">0</strong><span class="muted" id="total">0 vencidas</span></div><div class="stat"><span class="muted">Horas registradas</span><strong id="hours">0</strong><span class="muted">Aprendizaje</span></div><div class="stat"><span class="muted">Inglés</span><strong id="english">0/5</strong><span class="muted">Sesiones semanales</span></div></div><div class="card"><h3>Actividades de hoy</h3><div id="today"></div></div><div class="card"><h3>Horario fijo</h3><p class="muted">Trabajo: lunes a viernes, 08:30–17:30. Instituto: 18:30–20:40/21:00. Fines de semana flexibles.</p><div class="notice">El tiempo de estudio se puede ajustar según tus traslados y descanso.</div></div></section>
 <section id="week" class="hidden"><div class="row"><h2>Cronograma semanal</h2><button class="primary" id="toggleForm">+ Actividad</button></div>
-<div id="addForm" class="card hidden"><h3>Nueva actividad</h3><form id="taskForm"><label>Nombre de la actividad<input id="taskName" required maxlength="60" placeholder="Ej. Estudiar inglés"></label><div class="grid"><label>Día<select id="taskDay"><option value="0">Lunes</option><option value="1">Martes</option><option value="2">Miércoles</option><option value="3">Jueves</option><option value="4">Viernes</option><option value="5">Sábado</option><option value="6">Domingo</option></select></label><label>Duración en minutos<input id="taskDuration" type="number" min="0" max="600" value="30"></label></div><label>Objetivo<select id="taskGoal"></select></label><label>Hora (opcional)<input id="taskTime" type="time"></label><div class="row"><button class="primary" type="submit">Guardar actividad</button><button type="button" id="cancelForm">Cancelar</button></div></form></div>
+<div id="addForm" class="card hidden"><h3>Nueva actividad</h3><form id="taskForm">
+<label>Tipo de actividad<select id="taskMode"><option value="once">Una sola vez</option><option value="recurring" selected>Rutina recurrente</option></select></label>
+<label>Nombre de la actividad<input id="taskName" required maxlength="60" placeholder="Ej. Estudiar inglés"></label>
+<div id="singleDayWrap"><label>Día<select id="taskDay"><option value="0">Lunes</option><option value="1">Martes</option><option value="2">Miércoles</option><option value="3">Jueves</option><option value="4">Viernes</option><option value="5">Sábado</option><option value="6">Domingo</option></select></label></div>
+<div id="repeatDaysWrap"><label>Días de repetición</label><div class="day-picks">
+<label><input type="checkbox" name="repeatDay" value="0" checked> Lun</label><label><input type="checkbox" name="repeatDay" value="1" checked> Mar</label><label><input type="checkbox" name="repeatDay" value="2" checked> Mié</label><label><input type="checkbox" name="repeatDay" value="3" checked> Jue</label><label><input type="checkbox" name="repeatDay" value="4" checked> Vie</label><label><input type="checkbox" name="repeatDay" value="5"> Sáb</label><label><input type="checkbox" name="repeatDay" value="6"> Dom</label></div></div>
+<div class="grid"><label>Duración en minutos<input id="taskDuration" type="number" min="0" max="600" value="30"></label><label>Hora<input id="taskTime" type="time" value="21:45"></label></div>
+<label>Objetivo<select id="taskGoal"></select></label>
+<label class="notify-choice"><input id="taskNotify" type="checkbox" checked> Activar notificación</label>
+<p class="muted">En esta versión, los recordatorios funcionan mientras LifeTrack está abierto en Chrome. Para avisos fiables con la app cerrada implementaremos notificaciones nativas en Android.</p>
+<div class="row"><button class="primary" type="submit">Guardar actividad</button><button type="button" id="cancelForm">Cancelar</button></div></form></div>
+<div id="reminderPanel" class="card hidden">
+ <h3 id="reminderTitle">Recordatorio</h3>
+ <p id="reminderText" class="muted">Es hora de realizar tu actividad.</p>
+ <div class="grid">
+  <label>Posponer durante<select id="snoozeMinutes"><option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="120">2 horas</option></select></label>
+  <div style="display:flex;align-items:end"><button class="primary" id="snoozeBtn" type="button">Posponer</button></div>
+ </div>
+ <button id="dismissReminder" type="button">Cerrar</button>
+</div>
 <div class="row" style="margin:10px 0"><button id="prev">← Anterior</button><b id="range" class="muted"></b><button id="next">Siguiente →</button></div><p class="muted">Verde: completada · Rojo: vencida · Amarillo: pendiente hoy · Gris: futura</p><div id="schedule"></div></section>
 <section id="goals" class="hidden"><div class="row"><h2>Objetivos</h2><button class="primary" id="addGoal">+ Objetivo</button></div><div id="goalList"></div></section>
 <section id="stats" class="hidden"><h2>Métricas</h2><div class="card"><h3>Sesiones de inglés</h3><strong id="engSessions">0/5</strong><div class="bar"><div class="fill" id="engBar" style="width:0%"></div></div><p class="muted">Meta inicial: cinco sesiones semanales.</p></div><div class="card"><h3>Cumplimiento por actividad</h3><div id="activityStats"></div></div><div class="row" style="gap:8px;flex-wrap:wrap"><button id="export">Exportar respaldo JSON</button><button id="resetData">Restablecer datos</button></div></section>
+<div class="card"><div class="row"><div><b>Notificaciones</b><p class="muted">Activa el permiso para recibir avisos de tus actividades.</p></div><button id="enableNotifications" type="button">Activar</button></div><p class="muted">En esta versión, los avisos funcionan mientras LifeTrack permanece abierta y visible. Si cierras Chrome o Android suspende la página, pueden retrasarse.</p></div>
 <p class="muted" style="text-align:center">Los datos se guardan en este navegador. Exporta respaldos regularmente.</p>
 </main>
 <script>
@@ -19,7 +39,7 @@
 const $=id=>document.getElementById(id),days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const today=new Date();today.setHours(0,0,0,0);const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 function monday(d){let x=new Date(d);x.setDate(x.getDate()-(x.getDay()+6)%7);x.setHours(0,0,0,0);return x}
-const initial={goals:[{id:'english',name:'Aprender inglés',target:5,category:'Aprendizaje'}],tasks:[]};
+const initial={goals:[{id:'english',name:'Aprender inglés',target:5,category:'Aprendizaje'}],tasks:[0,1,2,3,4].map(day=>({id:'english-routine-'+day,routineId:'english-routine',name:'Estudiar inglés',day,duration:30,goal:'english',time:'21:45',notify:true,done:[]}))};
 function validData(x){
  return !!x && Array.isArray(x.goals) && Array.isArray(x.tasks) &&
  x.goals.every(g=>g && typeof g.id==='string' && typeof g.name==='string') &&
@@ -31,6 +51,10 @@ try {
  const stored=localStorage.getItem('lifetrack_v11');
  const parsed=stored?JSON.parse(stored):null;
  data=validData(parsed)?parsed:JSON.parse(JSON.stringify(initial));
+ if(validData(parsed) && !parsed.tasks.some(t=>t.routineId==='english-routine') && !localStorage.getItem('lifetrack_english_routine_seeded')) {
+   data.tasks=[0,1,2,3,4].map(day=>({id:'english-routine-'+day,routineId:'english-routine',name:'Estudiar inglés',day,duration:30,goal:'english',time:'21:45',notify:true,done:[]}));
+   localStorage.setItem('lifetrack_english_routine_seeded','1');
+ }
  if(stored && !validData(parsed)) {
    localStorage.setItem('lifetrack_v11_recovery',stored);
    localStorage.setItem('lifetrack_v11',JSON.stringify(data));
@@ -52,14 +76,69 @@ $('goalList').innerHTML=data.goals.map(g=>{let c=list.filter(x=>x.t.goal===g.id&
 $('activityStats').innerHTML=data.tasks.length?data.tasks.map(t=>{let xs=list.filter(x=>x.t.id===t.id),c=xs.filter(x=>x.s==='done').length;return `<p class="muted">${esc(t.name)}: ${c}/${xs.length} completadas</p>`}).join(''):'<p class="muted">Aún no hay actividades.</p>'}
 function show(tab){['home','week','goals','stats'].forEach(x=>$(x).classList.toggle('hidden',x!==tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));render()}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
-function openForm(){$('taskForm').reset();$('taskGoal').innerHTML='<option value="">Sin objetivo</option>'+data.goals.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('');$('addForm').classList.remove('hidden')}
+function syncMode(){let recurring=$('taskMode').value==='recurring';$('singleDayWrap').classList.toggle('hidden',recurring);$('repeatDaysWrap').classList.toggle('hidden',!recurring)}
+function openForm(){$('taskForm').reset();$('taskName').value='Estudiar inglés';$('taskMode').value='recurring';$('taskTime').value='21:45';$('taskNotify').checked=true;document.querySelectorAll('input[name="repeatDay"]').forEach(x=>x.checked=Number(x.value)<=4);$('taskGoal').innerHTML='<option value="">Sin objetivo</option>'+data.goals.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('');$('taskGoal').value='english';syncMode();$('addForm').classList.remove('hidden')}
+$('taskMode').addEventListener('change',syncMode);
 $('toggleForm').addEventListener('click',openForm);$('cancelForm').addEventListener('click',()=>$('addForm').classList.add('hidden'));
-$('taskForm').addEventListener('submit',e=>{e.preventDefault();let name=$('taskName').value.trim();if(!name){alert('Escribe el nombre de la actividad.');return}data.tasks.push({id:'t'+Date.now(),name,day:Number($('taskDay').value),duration:Number($('taskDuration').value)||0,goal:$('taskGoal').value,time:$('taskTime').value,done:[]});save();$('addForm').classList.add('hidden');render();alert('Actividad guardada correctamente.')});
+$('taskForm').addEventListener('submit',async e=>{e.preventDefault();let name=$('taskName').value.trim();if(!name){alert('Escribe el nombre de la actividad.');return}
+ const recurring=$('taskMode').value==='recurring',selected=recurring?Array.from(document.querySelectorAll('input[name="repeatDay"]:checked')).map(x=>Number(x.value)):[Number($('taskDay').value)];
+ if(!selected.length){alert('Selecciona al menos un día.');return}
+ const wantsNotify=$('taskNotify').checked;
+ if(wantsNotify && 'Notification' in window && Notification.permission==='default'){try{await Notification.requestPermission()}catch(err){}}
+ const notify=wantsNotify && 'Notification' in window && Notification.permission==='granted';
+ const routineId=recurring?'r'+Date.now():null;
+ selected.forEach(day=>data.tasks.push({id:'t'+Date.now()+'-'+day,routineId,name,day,duration:Number($('taskDuration').value)||0,goal:$('taskGoal').value,time:$('taskTime').value,notify,done:[]}));
+ save();$('addForm').classList.add('hidden');render();
+ if(wantsNotify && !notify) alert('La actividad se guardó, pero Chrome no concedió permiso para notificaciones. Puedes habilitarlo en los permisos del sitio.');
+ else alert('Actividad guardada para '+selected.length+' día(s).');
+});
 $('prev').onclick=()=>{offset--;week=monday(today);week.setDate(week.getDate()+offset*7);render()};$('next').onclick=()=>{offset++;week=monday(today);week.setDate(week.getDate()+offset*7);render()};
 $('addGoal').onclick=()=>{let name=prompt('Nombre del objetivo:');if(!name||!name.trim())return;let target=Number(prompt('Sesiones por semana:','3'));if(!Number.isFinite(target)||target<1)return;data.goals.push({id:'g'+Date.now(),name:name.trim(),target,category:'Personal'});save();render()};
 document.addEventListener('click',e=>{let b=e.target.closest('[data-check]');if(!b)return;let t=data.tasks.find(x=>x.id===b.dataset.check),k=b.dataset.date;t.done=t.done||[];t.done.includes(k)?t.done=t.done.filter(x=>x!==k):t.done.push(k);save();render()});
 $('resetData').onclick=()=>{if(!confirm('Esto borrará las actividades y objetivos guardados en este navegador. ¿Continuar?'))return;data=JSON.parse(JSON.stringify(initial));save();show('home');alert('Datos restablecidos.');};
 $('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='lifetrack-respaldo.json';a.click();URL.revokeObjectURL(u)};
+let activeReminder=null;
+function showReminder(t,k,snoozed=false){
+ activeReminder={taskId:t.id,dateKey:k};
+ $('reminderTitle').textContent=t.name;
+ $('reminderText').textContent=snoozed?'Tu recordatorio pospuesto está listo.':'Es hora de realizar tu actividad programada.';
+ $('reminderPanel').classList.remove('hidden');
+ if('Notification' in window && Notification.permission==='granted'){
+  try{const n=new Notification('LifeTrack: '+t.name,{body:'Es hora de realizar tu actividad.',tag:'lifetrack-'+t.id+'-'+k});n.onclick=()=>{window.focus();n.close()}}catch(e){}
+ }
+}
+function checkReminders(){
+ if(!('Notification' in window) || Notification.permission!=='granted' || document.visibilityState!=='visible')return;
+ const now=Date.now(),d=new Date(),hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0'),todayKey=key(d);
+ data.tasks.forEach(t=>{
+  if(!t.notify || !t.time || (t.done||[]).includes(todayKey))return;
+  const snoozeKey=t.id+'_'+todayKey,until=(data.snoozes||{})[snoozeKey];
+  const due=until?until<=now:t.time===hh+':'+mm;
+  if(!due)return;
+  const stamp='lifetrack_notified_'+t.id+'_'+todayKey+'_'+(until||'normal');
+  if(localStorage.getItem(stamp))return;
+  localStorage.setItem(stamp,'1');
+  showReminder(t,todayKey,!!until);
+ });
+}
+$('snoozeBtn').addEventListener('click',()=>{
+ if(!activeReminder)return;
+ const mins=Number($('snoozeMinutes').value)||10;
+ data.snoozes=data.snoozes||{};
+ data.snoozes[activeReminder.taskId+'_'+activeReminder.dateKey]=Date.now()+mins*60000;
+ save();
+ $('reminderPanel').classList.add('hidden');
+ activeReminder=null;
+ alert('Recordatorio pospuesto durante '+mins+' minutos.');
+});
+$('dismissReminder').addEventListener('click',()=>{$('reminderPanel').classList.add('hidden');activeReminder=null});
+
+$('enableNotifications').addEventListener('click',async()=>{
+ if(!('Notification' in window)){alert('Este navegador no admite notificaciones.');return}
+ const permission=await Notification.requestPermission();
+ alert(permission==='granted'?'Permiso de notificaciones activado.':'No se concedió el permiso.');
+});
+checkReminders();setInterval(checkReminders,15000);
 render();
 })();
 </script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script></body></html>
