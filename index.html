@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827"><link rel="manifest" href="manifest.webmanifest"><title>LifeTrack</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#172033;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}header{background:#111827;color:white;padding:20px}header h1{margin:0}header p{margin:3px 0;color:#cbd5e1;font-size:13px}main{max-width:800px;margin:auto;padding:14px}nav{display:flex;gap:6px;overflow:auto;margin-bottom:14px}button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:9px 12px;background:#e2e8f0;color:#172033;font-weight:650}button.active,.primary{background:#2563eb;color:white}.card{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:10px 0}.muted{font-size:12px;color:#64748b}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#f1f5f9;padding:12px;border-radius:10px}.stat strong{display:block;font-size:24px}h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;margin:0 0 8px}.item{display:flex;align-items:center;gap:10px;border-top:1px solid #edf0f5;padding:9px 0}.item:first-child{border-top:0}.info{flex:1}.info b{font-size:14px}.info small{display:block;color:#64748b;font-size:11px}.check{width:35px;height:35px;padding:0;background:#f1f5f9;border:1px solid #cbd5e1}.done{background:#dcfce7;color:#15803d;border-color:#86efac}.missed{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}.hidden{display:none!important}label{display:block;font-size:12px;color:#475569;margin:8px 0}input,select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;font:inherit}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bar{height:7px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin-top:7px}.fill{height:100%;background:#16a34a}.pill{font-size:10px;background:#eef2ff;color:#3730a3;border-radius:20px;padding:4px 7px}.notice{background:#eff6ff;color:#1e40af;padding:11px;border-radius:10px;font-size:12px}@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<header><h1>LifeTrack<span style="color:#60a5fa">.</span></h1><p>Tu planificación personal y progreso de aprendizaje</p></header>
+<main>
+<nav><button class="active" data-tab="home">Inicio</button><button data-tab="week">Cronograma</button><button data-tab="goals">Objetivos</button><button data-tab="stats">Métricas</button></nav>
+<section id="home"><div class="row"><div><h2>Resumen semanal</h2><div class="muted" id="weekLabel"></div></div><span class="pill">MVP 1.1</span></div><div class="stats"><div class="stat"><span class="muted">Cumplimiento</span><strong id="rate">0%</strong><span class="muted">Tareas vencidas</span></div><div class="stat"><span class="muted">Completadas</span><strong id="done">0</strong><span class="muted" id="total">0 vencidas</span></div><div class="stat"><span class="muted">Horas registradas</span><strong id="hours">0</strong><span class="muted">Aprendizaje</span></div><div class="stat"><span class="muted">Inglés</span><strong id="english">0/5</strong><span class="muted">Sesiones semanales</span></div></div><div class="card"><h3>Actividades de hoy</h3><div id="today"></div></div><div class="card"><h3>Horario fijo</h3><p class="muted">Trabajo: lunes a viernes, 08:30–17:30. Instituto: 18:30–20:40/21:00. Fines de semana flexibles.</p><div class="notice">El tiempo de estudio se puede ajustar según tus traslados y descanso.</div></div></section>
+<section id="week" class="hidden"><div class="row"><h2>Cronograma semanal</h2><button class="primary" id="toggleForm">+ Actividad</button></div>
+<div id="addForm" class="card hidden"><h3>Nueva actividad</h3><form id="taskForm"><label>Nombre de la actividad<input id="taskName" required maxlength="60" placeholder="Ej. Estudiar inglés"></label><div class="grid"><label>Día<select id="taskDay"><option value="0">Lunes</option><option value="1">Martes</option><option value="2">Miércoles</option><option value="3">Jueves</option><option value="4">Viernes</option><option value="5">Sábado</option><option value="6">Domingo</option></select></label><label>Duración en minutos<input id="taskDuration" type="number" min="0" max="600" value="30"></label></div><label>Objetivo<select id="taskGoal"></select></label><label>Hora (opcional)<input id="taskTime" type="time"></label><div class="row"><button class="primary" type="submit">Guardar actividad</button><button type="button" id="cancelForm">Cancelar</button></div></form></div>
+<div class="row" style="margin:10px 0"><button id="prev">← Anterior</button><b id="range" class="muted"></b><button id="next">Siguiente →</button></div><p class="muted">Verde: completada · Rojo: vencida · Amarillo: pendiente hoy · Gris: futura</p><div id="schedule"></div></section>
+<section id="goals" class="hidden"><div class="row"><h2>Objetivos</h2><button class="primary" id="addGoal">+ Objetivo</button></div><div id="goalList"></div></section>
+<section id="stats" class="hidden"><h2>Métricas</h2><div class="card"><h3>Sesiones de inglés</h3><strong id="engSessions">0/5</strong><div class="bar"><div class="fill" id="engBar" style="width:0%"></div></div><p class="muted">Meta inicial: cinco sesiones semanales.</p></div><div class="card"><h3>Cumplimiento por actividad</h3><div id="activityStats"></div></div><div class="row" style="gap:8px;flex-wrap:wrap"><button id="export">Exportar respaldo JSON</button><button id="resetData">Restablecer datos</button></div></section>
+<p class="muted" style="text-align:center">Los datos se guardan en este navegador. Exporta respaldos regularmente.</p>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id),days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const today=new Date();today.setHours(0,0,0,0);const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+function monday(d){let x=new Date(d);x.setDate(x.getDate()-(x.getDay()+6)%7);x.setHours(0,0,0,0);return x}
+const initial={goals:[{id:'english',name:'Aprender inglés',target:5,category:'Aprendizaje'}],tasks:[]};
+function validData(x){
+ return !!x && Array.isArray(x.goals) && Array.isArray(x.tasks) &&
+ x.goals.every(g=>g && typeof g.id==='string' && typeof g.name==='string') &&
+ x.tasks.every(t=>t && typeof t.id==='string' && typeof t.name==='string' &&
+ Number.isInteger(Number(t.day)) && Number(t.day)>=0 && Number(t.day)<=6);
+}
+let data;
+try {
+ const stored=localStorage.getItem('lifetrack_v11');
+ const parsed=stored?JSON.parse(stored):null;
+ data=validData(parsed)?parsed:JSON.parse(JSON.stringify(initial));
+ if(stored && !validData(parsed)) {
+   localStorage.setItem('lifetrack_v11_recovery',stored);
+   localStorage.setItem('lifetrack_v11',JSON.stringify(data));
+ }
+} catch(e) { data=JSON.parse(JSON.stringify(initial)); }
+let week=monday(today),offset=0;
+function save(){try{localStorage.setItem('lifetrack_v11',JSON.stringify(data))}catch(e){alert('No se pudo guardar. Comprueba el almacenamiento del navegador.')}}
+function dates(){return Array.from({length:7},(_,i)=>{let d=new Date(week);d.setDate(d.getDate()+i);return d})}
+function state(t,d){if((t.done||[]).includes(key(d)))return'done';if(d<today)return'missed';if(key(d)===key(today))return'today';return'future'}
+function all(){return dates().flatMap(d=>data.tasks.filter(t=>t.day===(d.getDay()+6)%7).map(t=>({t,d,s:state(t,d)})))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function taskHTML(t,d){let s=state(t,d);return `<div class="item"><div class="info"><b>${esc(t.name)}</b><small>${t.time||'Hora flexible'} · ${t.duration} min</small></div><button class="check ${s}" data-check="${t.id}" data-date="${key(d)}">${s==='done'?'✓':s==='missed'?'×':s==='today'?'!':'·'}</button></div>`}
+function render(){let list=all(),closed=list.filter(x=>x.s==='done'||x.s==='missed'),n=closed.filter(x=>x.s==='done').length,eng=list.filter(x=>x.t.goal==='english'&&x.s==='done').length;
+$('weekLabel').textContent=dates()[0].toLocaleDateString('es-EC',{day:'numeric',month:'short'})+' – '+dates()[6].toLocaleDateString('es-EC',{day:'numeric',month:'short'});
+$('rate').textContent=(closed.length?Math.round(n/closed.length*100):0)+'%';$('done').textContent=n;$('total').textContent=closed.length+' vencidas';$('english').textContent=eng+'/5';$('engSessions').textContent=eng+'/5';$('engBar').style.width=Math.min(100,eng/5*100)+'%';$('hours').textContent=(list.filter(x=>x.s==='done').reduce((a,x)=>a+(+x.t.duration||0),0)/60).toFixed(1);
+let td=list.filter(x=>key(x.d)===key(today));$('today').innerHTML=td.length?td.map(x=>taskHTML(x.t,x.d)).join(''):'<p class="muted">No hay actividades personales registradas para hoy.</p>';
+$('range').textContent=$('weekLabel').textContent;$('schedule').innerHTML=dates().map(d=>{let items=data.tasks.filter(t=>t.day===(d.getDay()+6)%7);return `<div class="card"><b>${days[(d.getDay()+6)%7]} ${d.getDate()}</b>${items.length?items.map(t=>taskHTML(t,d)).join(''):'<p class="muted">Sin actividades personales</p>'}</div>`}).join('');
+$('goalList').innerHTML=data.goals.map(g=>{let c=list.filter(x=>x.t.goal===g.id&&x.s==='done').length;return `<div class="card"><b>${esc(g.name)}</b><span class="pill" style="float:right">${c}/${g.target} sesiones</span><div class="bar"><div class="fill" style="width:${Math.min(100,c/g.target*100)}%"></div></div></div>`}).join('');
+$('activityStats').innerHTML=data.tasks.length?data.tasks.map(t=>{let xs=list.filter(x=>x.t.id===t.id),c=xs.filter(x=>x.s==='done').length;return `<p class="muted">${esc(t.name)}: ${c}/${xs.length} completadas</p>`}).join(''):'<p class="muted">Aún no hay actividades.</p>'}
+function show(tab){['home','week','goals','stats'].forEach(x=>$(x).classList.toggle('hidden',x!==tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));render()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+function openForm(){$('taskForm').reset();$('taskGoal').innerHTML='<option value="">Sin objetivo</option>'+data.goals.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('');$('addForm').classList.remove('hidden')}
+$('toggleForm').addEventListener('click',openForm);$('cancelForm').addEventListener('click',()=>$('addForm').classList.add('hidden'));
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();let name=$('taskName').value.trim();if(!name){alert('Escribe el nombre de la actividad.');return}data.tasks.push({id:'t'+Date.now(),name,day:Number($('taskDay').value),duration:Number($('taskDuration').value)||0,goal:$('taskGoal').value,time:$('taskTime').value,done:[]});save();$('addForm').classList.add('hidden');render();alert('Actividad guardada correctamente.')});
+$('prev').onclick=()=>{offset--;week=monday(today);week.setDate(week.getDate()+offset*7);render()};$('next').onclick=()=>{offset++;week=monday(today);week.setDate(week.getDate()+offset*7);render()};
+$('addGoal').onclick=()=>{let name=prompt('Nombre del objetivo:');if(!name||!name.trim())return;let target=Number(prompt('Sesiones por semana:','3'));if(!Number.isFinite(target)||target<1)return;data.goals.push({id:'g'+Date.now(),name:name.trim(),target,category:'Personal'});save();render()};
+document.addEventListener('click',e=>{let b=e.target.closest('[data-check]');if(!b)return;let t=data.tasks.find(x=>x.id===b.dataset.check),k=b.dataset.date;t.done=t.done||[];t.done.includes(k)?t.done=t.done.filter(x=>x!==k):t.done.push(k);save();render()});
+$('resetData').onclick=()=>{if(!confirm('Esto borrará las actividades y objetivos guardados en este navegador. ¿Continuar?'))return;data=JSON.parse(JSON.stringify(initial));save();show('home');alert('Datos restablecidos.');};
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='lifetrack-respaldo.json';a.click();URL.revokeObjectURL(u)};
+render();
+})();
+</script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script></body></html>
